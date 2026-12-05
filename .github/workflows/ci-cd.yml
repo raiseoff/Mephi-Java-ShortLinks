@@ -1,0 +1,46 @@
+name: Java CI/CD Pipeline
+
+# 1. Триггеры
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Сборка и тестирование
+    runs-on: ubuntu-latest
+
+    steps:
+      # Клонирование репозитория
+      - name: Клонирование кода
+        uses: actions/checkout@v5
+
+      # Установка JDK 17
+      - name: Настройка Java (JDK 17)
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # Кэширование зависимостей Maven
+      - name: Кэширование Maven
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      # Сборка и тестирование
+      - name: Сборка и прогон тестов (Maven verify)
+        run: mvn -B clean verify
+
+      # Сохранение артефакта
+      - name: Сохранение артефакта (JAR)
+        uses: actions/upload-artifact@v5
+        with:
+          name: finance-manager-jar
+          path: target/finance-manager-1.0.0.jar
+          retention-days: 7
