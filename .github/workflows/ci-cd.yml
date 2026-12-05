@@ -41,6 +41,6 @@ jobs:
       - name: Сохранение артефакта (JAR)
         uses: actions/upload-artifact@v5
         with:
-          name: finance-manager-jar
-          path: target/finance-manager-1.0.0.jar
+          name: short-links-jar
+          path: target/MephiProjectShortLinks-1.0.jar
           retention-days: 7
