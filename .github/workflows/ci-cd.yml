@@ -17,11 +17,11 @@ jobs:
       - name: Клонирование кода
         uses: actions/checkout@v5
 
-      # Установка JDK 17
+      # Установка JDK 22
       - name: Настройка Java (JDK 17)
         uses: actions/setup-java@v5
         with:
-          java-version: '17'
+          java-version: '22'
           distribution: 'temurin'
 
       # Кэширование зависимостей Maven
